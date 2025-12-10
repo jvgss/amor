@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para o Amor da Minha Vida 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Fonte bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #05040a;
+      --pink: #ff7eb3;
+      --pink-soft: #ffb3d1;
+      --card: rgba(15, 10, 25, 0.9);
+      --text: #fdfbff;
+      --accent: #9f7bff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #211330, #05040a 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fundo com foto e overlay escuro */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("img/foto-principal.jpg"); /* TROCAR pela foto de vocês */
+      background-size: cover;
+      background-position: center;
+      filter: blur(3px) brightness(0.4);
+      transform: scale(1.05);
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255, 192, 203, 0.18), transparent 60%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 4vw, 3.5rem);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-names {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--accent));
+      color: #140815;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(255, 126, 179, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(10, 5, 20, 0.7);
+      border: 1px solid rgba(255, 184, 217, 0.4);
+      color: var(--pink-soft);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* Corações flutuando */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0.5;
+      animation: floatUp 10s linear infinite;
+      filter: blur(0.4px);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(40px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      margin-top: 4rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 1.5rem 1.7rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255, 184, 217, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Música */
+
+    .music-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .music-info p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .music-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 184, 217, 0.13);
+      border: 1px solid rgba(255, 184, 217, 0.4);
+      margin-bottom: 0.7rem;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .music-cover {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1;
+      background: radial-gradient(circle at 20% 0, #ffc1de, #261239 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-cover img {
+      width: 80%;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.75);
+      object-fit: cover;
+    }
+
+    .music-wave {
+      position: absolute;
+      inset: auto 12% 12%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink), var(--accent), var(--pink-soft));
+      opacity: 0.8;
+      animation: pulseWave 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseWave {
+      0%,100% { transform: scaleX(0.65); opacity: 0.4; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* Timeline */
+
+    .timeline {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem;
+      background: rgba(10, 6, 20, 0.85);
+      border: 1px solid rgba(159, 123, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(159,123,255,0.12), transparent 60%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--pink-soft);
+      margin-bottom: 0.25rem;
+      opacity: 0.9;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      opacity: 0.88;
+    }
+
+    /* Galeria */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.7);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 45%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Mensagem final */
+
+    .love-letter {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      opacity: 0.93;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 1.4rem;
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      text-align: right;
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 3rem;
+    }
+
+    footer span {
+      color: var(--pink-soft);
+    }
+
+    /* Responsivo */
+
+    @media (max-width: 768px) {
+      .music-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corações flutuando -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-names">JOÃO & ISABELLY</div>
+      <h1 class="hero-title">Um site só nosso, feito com todo o meu amor por você.</h1>
+      <p class="hero-text">
+        Cada foto, cada lembrança e cada detalhe aqui foi escolhido pensando em nós dois.
+        Obrigado por ser a melhor parte dos meus dias. 💗
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('music')">
+          Ouvir nossa música
+        </button>
+        <button class="btn btn-secondary" onclick="scrollToSection('gallery')">
+          Ver nossas lembranças
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MÚSICA -->
+    <section id="music">
+      <h2 class="section-title">Nossa música 🎵</h2>
+      <p class="section-subtitle">Porque algumas coisas só o coração entende.</p>
+
+      <div class="card">
+        <div class="music-wrapper">
+          <div class="music-info">
+            <div class="music-badge">
+              <span>❤️</span>
+              <span>Música especial do nosso amor</span>
+            </div>
+            <p>
+              Toda vez que essa música toca, eu lembro de você, do jeito que me olha,
+              do jeito que o mundo parece ficar mais leve ao seu lado.
+            </p>
+            <p>
+              Ela virou trilha sonora da nossa história, então eu precisava que ela
+              estivesse aqui, bem pertinho da gente.
+            </p>
+
+            <!-- Player de áudio -->
+            <!-- Coloque o arquivo da música na mesma pasta e ajuste o src, por exemplo: "iris.mp3" -->
+            <audio id="loveSong" src="Jorge & Mateus - Duas Metades - [DVD Ao Vivo em Jurerê] - (Clipe Oficial) [HR4ZxjGQGYY].mp3"></audio>
+
+            <div class="music-controls">
+              <button class="btn btn-primary" onclick="toggleMusic()">
+                ▶️ Tocar / Pausar
+              </button>
+
+              <!-- Opcional: deixe um link para o YouTube ou Spotify -->
+              <a class="btn btn-secondary" href="https://youtu.be/HR4ZxjGQGYY?si=Qewhu9z3WMgP69V4" target="_blank" rel="noopener noreferrer">
+                Abrir no YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="music-cover">
+            <!-- TROCAR pela capa, ou foto de vocês abraçados -->
+            <img src="./imagens/WhatsApp Image 2025-12-10 at 07.38.03 (4).jpeg" alt="Nós dois" />
+            <div class="music-wave"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+    <section id="timeline">
+      <h2 class="section-title">Nossa história ✨</h2>
+      <p class="section-subtitle">Alguns capítulos de um livro que eu quero continuar escrevendo com você.</p>
+
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">O começo</div>
+            <div class="timeline-title">O dia em que tudo mudou</div>
+            <div class="timeline-text">
+              A gente nem imaginava, mas naquele dia o universo deu um jeitinho de cruzar os nossos caminhos.
+              Desde então, nada mais foi igual.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">Nosso momento</div>
+            <div class="timeline-title">O primeiro beijo</div>
+            <div class="timeline-text">
+              O mundo ficou em silêncio por alguns segundos, e tudo que fez sentido
+              foi você ali, tão perto, tão minha.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">Nós dois</div>
+            <div class="timeline-title">As risadas, os abraços, a rotina</div>
+            <div class="timeline-text">
+              Entre conversas bobas, séries, mensagens e olhares, a gente foi construindo algo
+              que vai muito além de um relacionamento: um lar no coração um do outro.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">Futuro</div>
+            <div class="timeline-title">O que ainda vem pela frente</div>
+            <div class="timeline-text">
+              Eu não sei exatamente como vai ser o futuro, mas sei que quero viver cada parte
+              dele ao seu lado, te cuidando, te respeitando e te amando todos os dias.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="gallery">
+      <h2 class="section-title">Nossas lembranças favoritas 📸</h2>
+      <p class="section-subtitle">Cada foto é um pedacinho do quanto eu te amo.</p>
+
+      <div class="card">
+        <div class="gallery-grid">
+          <!-- TROCAR os src pelas fotos de vocês -->
+          <div class="gallery-item">
+            <img src="./imagens/WhatsApp Image 2025-12-10 at 07.38.05.jpeg" alt="Nós dois 1">
+            <div class="gallery-overlay">O dia em que meu coração teve certeza.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./imagens/WhatsApp Image 2025-12-10 at 07.38.05 (1).jpeg" alt="Nós dois 2">
+            <div class="gallery-overlay">Seu sorriso sempre foi meu lugar favorito.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="imagens/WhatsApp Image 2025-12-10 at 07.38.04 (4).jpeg" alt="Nós dois 3">
+            <div class="gallery-overlay">Foi aqui que descobri o que é paz.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="imagens/WhatsApp Image 2025-12-10 at 07.38.04 (3).jpeg" alt="Nós dois 4">
+            <div class="gallery-overlay">Eu e você, e o mundo lá fora em pausa.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="imagens/WhatsApp Image 2025-12-10 at 07.38.03 (2).jpeg" alt="Nós dois 5">
+            <div class="gallery-overlay">Obrigada(o) por existir na minha vida.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="imagens/WhatsApp Image 2025-12-10 at 07.38.03 (1).jpeg" alt="Nós dois 6">
+            <div class="gallery-overlay">Se eu pudesse, congelava esse momento.</div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA FINAL -->
+    <section id="letter">
+      <h2 class="section-title">Uma carta para você 💌</h2>
+      <p class="section-subtitle">Ler com calma (e com o coração).</p>
+
+      <div class="card">
+        <p class="love-letter">
+Eu poderia ter te escrito isso em um simples texto, mas você é tão especial
+que merecia algo que ficasse guardado de um jeito diferente.
+
+Você é a pessoa que mudou a forma como eu enxergo o amor, o cuidado, a parceria
+e até mesmo os meus próprios dias. Com você, as coisas simples ficam especiais,
+os problemas ficam mais leves e a vida faz mais sentido.
+
+Esse site é só um jeitinho de te dizer, de forma diferente, o que eu sinto todos os dias:
+eu te admiro, te respeito, te desejo bem em tudo e te amo de um jeito que às vezes
+nem sei explicar direito em palavras.
+
+Obrigada(o) por ser você, por ficar, por somar, por me escolher.
+Que a gente continue construindo nossa história, com carinho, respeito,
+abraços demorados e muitos momentos que mereçam ser lembrados pra sempre. 💖
+        </p>
+
+        <div class="signature">
+          Com todo meu amor,<br>
+          João
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Feito com <span>❤</span> especialmente para você.
+    </footer>
+  </main>
+
+  <script>
+    // Scroll suave
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 40,
+        behavior: 'smooth'
+      });
+    }
+
+    // Música: tocar/pausar
+    const audio = document.getElementById('loveSong');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (!audio) return;
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        audio.play();
+      }
+    }
+
+    if (audio) {
+      audio.addEventListener('play', () => isPlaying = true);
+      audio.addEventListener('pause', () => isPlaying = false);
+      audio.addEventListener('ended', () => isPlaying = false);
+    }
+
+    // Corações flutuando
+    const heartsContainer = document.getElementById('hearts');
+    const heartChars = ['❤','♡','💗','💖'];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = '-40px';
+      heart.style.fontSize = (12 + Math.random() * 14) + 'px';
+      heart.style.animationDuration = (8 + Math.random() * 6) + 's';
+      heart.style.opacity = 0.4 + Math.random() * 0.5;
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heartsContainer.removeChild(heart);
+      }, 15000);
+    }
+
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
